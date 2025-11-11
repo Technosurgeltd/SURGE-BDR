@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Surge BDR - Automated Lead Generation</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; }
+body {
+  font-family:'Inter', sans-serif;
+  background: linear-gradient(135deg, #f8f9fa, #ffffff);
+  color:#333;
+  line-height:1.6;
+  scroll-behavior: smooth;
+}
+header {
+  background: linear-gradient(270deg, #1e3a8a, #4f46e5, #1e3a8a);
+  background-size: 600% 600%;
+  color: white;
+  text-align: center;
+  padding: 20px 0;
+  font-size: 24px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  animation: gradientShift 8s ease infinite;
+}
+.logo {
+  font-size: 28px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  background: linear-gradient(90deg, #ffffff, #d1d5db);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shine 2s linear infinite;
+}
+@keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+@keyframes shine { 0% { background-position: -200% 0; } 100% { background-position: 200% 0; } }
+.container { max-width:1200px; margin:40px auto; padding:0 20px; }
+.intro { text-align:center; margin-bottom:30px; }
+.intro h1 { font-size:36px; margin-bottom:10px; color:#1e293b; opacity:0; transform: translateY(20px); animation: fadeInUp 1s forwards; }
+.intro p { font-size:16px; color:#555; max-width:700px; margin:0 auto; opacity:0; transform: translateY(20px); animation: fadeInUp 1s 0.3s forwards; }
+@keyframes fadeInUp { to { opacity:1; transform: translateY(0); } }
+.form-container {
+  background:white;
+  padding:30px 25px;
+  border-radius:16px;
+  box-shadow:0 10px 30px rgba(0,0,0,0.08);
+  margin-bottom:40px;
+  transition: all 0.3s ease-in-out;
+}
+.form-container:hover { transform: translateY(-3px); box-shadow:0 15px 35px rgba(0,0,0,0.12); }
+.form-group { display:flex; flex-direction:column; gap:12px; }
+label { font-weight:600; font-size:14px; color:#1e3a8a; }
+input, button { padding:12px 15px; border-radius:8px; border:1px solid #ccc; font-size:14px; width:100%; box-sizing:border-box; transition: all 0.3s; }
+input:focus { border-color:#1e3a8a; box-shadow:0 0 8px rgba(30,58,138,0.3); outline:none; }
+button {
+  background:#1e3a8a;
+  color:white;
+  font-weight:600;
+  cursor:pointer;
+  text-transform:uppercase;
+  letter-spacing:1px;
+  transition: all 0.3s;
+}
+button:hover { background:#162c7a; transform: scale(1.03); }
+.note { font-size:12px; color:#555; margin-top:5px; }
+.example {
+  background:#f1f5f9;
+  padding:20px;
+  border-radius:12px;
+  font-size:14px;
+  color:#1e293b;
+  margin-bottom:20px;
+  line-height:1.6;
+}
+.example strong { font-size:16px; color:#1e3a8a; }
+.cards {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+  gap:20px;
+  position:relative;
+  margin-bottom:40px;
+}
+.card {
+  background:white;
+  border-radius:16px;
+  padding:25px 20px;
+  box-shadow:0 8px 25px rgba(0,0,0,0.08);
+  text-align:center;
+  transition: transform 0.4s, box-shadow 0.4s;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+.card::before {
+  content:"";
+  position:absolute;
+  top:-50%;
+  left:-50%;
+  width:200%;
+  height:200%;
+  background:linear-gradient(120deg, rgba(30,58,138,0.08), rgba(30,58,138,0.03));
+  transform:rotate(45deg);
+  z-index:0;
+}
+.card h3 { font-size:20px; color:#1e3a8a; margin-bottom:10px; position:relative; z-index:1; }
+.card p { font-size:14px; color:#555; margin:0; position:relative; z-index:1; }
+.card:hover { transform: translateY(-10px) scale(1.03); box-shadow:0 20px 45px rgba(0,0,0,0.15); }
+.card .more { display:none; margin-top:10px; font-size:13px; color:#1e3a8a; line-height:1.4; }
+.card:hover .more { display:block; }
+.cards::after {
+  content:"";
+  position:absolute;
+  top:50%;
+  left:calc(5% + 280px);
+  width:calc(100% - 300px);
+  height:2px;
+  background:#1e3a8a33;
+  z-index:-1;
+}
+.card { opacity:0; transform: translateY(20px); animation: fadeInUp 0.8s forwards; }
+.card:nth-child(1){ animation-delay:0.2s; }
+.card:nth-child(2){ animation-delay:0.4s; }
+.card:nth-child(3){ animation-delay:0.6s; }
+.card:nth-child(4){ animation-delay:0.8s; }
+.card:nth-child(5){ animation-delay:1s; }
+@media (max-width:768px) {
+  .intro h1 { font-size:28px; }
+  .cards { grid-template-columns:1fr; }
+  .cards::after { display:none; }
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-content">
+    <span class="logo">Surge BDR</span>
+  </div>
+</header>
+
+<div class="container">
+  <div class="intro">
+    <h1>Automated Lead Generation & Outreach</h1>
+    <p>Provide your filters below, send them to Surge BDR, and watch the AI agent automatically fetch, enrich, score, and engage your leads.</p>
+  </div>
+
+  <!-- Example Section -->
+  <div class="example">
+    <strong>Example Filter :</strong>
+    <div style="margin-top:10px;">
+      <div><strong>Job Titles:</strong> CEO, Co-Founder</div>
+      <div><strong>Include Similar Titles:</strong> true</div>
+      <div><strong>Person Locations:</strong> United Kingdom</div>
+      <div><strong>Person Seniorities:</strong> c_suite</div>
+      <div><strong>Organization Locations:</strong> United Kingdom</div>
+      <div><strong>Email Status:</strong> verified, likely to engage</div>
+      <div><strong>Employees Range:</strong> 50 - 500</div>
+      <div><strong>Page Number:</strong> 1</div>
+      <div><strong>Results Per Page:</strong> 5</div>
+    </div>
+    <p style="margin-top:10px; font-size:13px; color:#555;">Fill the fields in the form above similar to this example to get the best results.</p>
+  </div>
+
+  <div class="form-container">
+    <div class="form-group">
+      <label for="person_titles">Job Titles</label>
+      <input type="text" id="person_titles" placeholder="e.g. Marketing Manager, CEO">
+
+      <label for="include_similar_titles">Include Similar Titles</label>
+      <input type="text" id="include_similar_titles" placeholder="true / false">
+
+      <label for="person_locations">Person Locations</label>
+      <input type="text" id="person_locations" placeholder="e.g. London, UK">
+
+      <label for="person_seniorities">Person Seniorities</label>
+      <input type="text" id="person_seniorities" placeholder="e.g. c_suite, manager">
+
+      <label for="organization_locations">Organization Locations</label>
+      <input type="text" id="organization_locations" placeholder="e.g. London, UK">
+
+      <label for="contact_email_status">Email Status</label>
+      <input type="text" id="contact_email_status" placeholder="true for verified">
+
+      <label for="organization_num_employees_ranges">Employees Range</label>
+      <input type="text" id="organization_num_employees_ranges" placeholder="e.g. 50,500">
+
+      <label for="page">Page Number</label>
+      <input type="text" id="page" value="1">
+
+      <label for="per_page">Results Per Page</label>
+      <input type="text" id="per_page" value="5">
+
+      <button onclick="sendWebhook()">Send Filters</button>
+      <p class="note">Data is sent directly to Surge BDR for fully automated AI lead processing.</p>
+    </div>
+  </div>
+
+  <div class="cards">
+    <div class="card">
+      <h3>Step 1: Fetch Leads</h3>
+      <p>The AI fetches targeted leads from Apollo based on your filters.</p>
+    </div>
+    <div class="card">
+      <h3>Step 2: Enrich & Verify</h3>
+      <p>Automatically enrich leads with LinkedIn profiles and company data.</p>
+    </div>
+    <div class="card">
+      <h3>Step 3: Score Leads</h3>
+      <p>Leads are scored for fit and engagement potential.</p>
+    </div>
+    <div class="card">
+      <h3>Step 4: AI Outreach</h3>
+      <p>The agent handles emails, calls, and follow-ups automatically.</p>
+    </div>
+    <div class="card">
+      <h3>Step 5: Update Database</h3>
+      <p>All activity is recorded in your database automatically.</p>
+    </div>
+  </div>
+</div>
+
+<script>
+async function sendWebhook(){
+  const personTitles = document.getElementById('person_titles').value.split(',').map(s=>s.trim()).filter(s=>s);
+  const includeSimilar = document.getElementById('include_similar_titles').value.toLowerCase() === "true";
+  const personLocations = document.getElementById('person_locations').value.split(',').map(s=>s.trim()).filter(s=>s);
+  const personSenioritiesInput = document.getElementById('person_seniorities').value.split(',').map(s=>s.trim()).filter(s=>s);
+  const personSeniorities = personSenioritiesInput.length > 0 ? personSenioritiesInput : ["Individual Contributor","Entry","Mid","Senior"];
+  const orgLocations = document.getElementById('organization_locations').value.split(',').map(s=>s.trim()).filter(s=>s);
+  
+  const contactEmailStatusInput = document.getElementById('contact_email_status').value.toLowerCase();
+  const contactEmailStatus = ['verified','likely to engage'];
+  
+  const employeesRange = document.getElementById('organization_num_employees_ranges').value.split(',').map(s=>s.trim()).filter(s=>s);
+  
+  const payload = {
+    person_titles: personTitles.length>0 ? personTitles : ["CEO"],
+    include_similar_titles: includeSimilar,
+    person_locations: personLocations.length>0 ? personLocations : ["united kingdom"],
+    person_seniorities: personSeniorities,
+    organization_locations: orgLocations.length>0 ? orgLocations : ["united kingdom"],
+    contact_email_status: contactEmailStatus,
+    organization_num_employees_ranges: employeesRange.length>0 ? employeesRange : undefined,
+    page: parseInt(document.getElementById('page').value) || 1,
+    per_page: parseInt(document.getElementById('per_page').value) || 5
+  };
+
+  Object.keys(payload).forEach(key => payload[key] === undefined && delete payload[key]);
+
+  try {
+    const res = await fetch("https://techsurge.app.n8n.cloud/webhook/apollo-leads-fetch", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+    if(res.ok){ alert("✅ Request sent successfully!"); }
+    else{ const text = await res.text(); alert("⚠ Error: "+text); }
+  } catch(err){ alert("⚠ Error: "+err.message); }
+}
+</script>
+
+</body>
+</html>
